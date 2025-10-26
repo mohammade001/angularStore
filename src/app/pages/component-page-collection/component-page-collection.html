@@ -1,0 +1,58 @@
+<div class="flex flex-col gap-4 mx-5 md:mx-20 my-3 sm:flex-row">
+    <div class="flex flex-col gap-4 sm:min-w-[250px]">
+        <p (click)="setShowFillter()" class="w-fit uppercase flex gap-1 items-center cursor-pointer">
+            filters
+            <img src="./dropdown_icon.png" class="sm:hidden text-gray-500 transition w-2 "
+                [ngClass]="{'rotate-90': showFillter}">
+        </p>
+
+        <div class="p-3.5 border border-gray-500 sm:block " [ngClass]="{'hidden': !showFillter}">
+            <p class="uppercase">categories</p>
+            <p class="flex gap-1.5">
+                <input type="checkbox" name="Men" value="Men" (change)="setcategories($event)" />
+                Men
+            </p>
+            <p class="flex gap-1.5">
+                <input type="checkbox" name="Women" value="Women" (change)="setcategories($event)" />
+                Women
+            </p>
+            <p class="flex gap-1.5">
+                <input type="checkbox" name="kids" value="Kids" (change)="setcategories($event)" />
+                kids
+            </p>
+        </div>
+        <div class="p-3.5 border border-gray-500 sm:block" [ngClass]="{'hidden': !showFillter}">
+            <p class="uppercase">type</p>
+            <p class="flex gap-1.5">
+                <input type="checkbox" name="Topwear" value="Topwear" (change)="setSubCategory($event)" />
+                Topwear
+            </p>
+            <p class="flex gap-1.5">
+                <input type="checkbox" name="Bottomwear" value="Bottomwear" (change)="setSubCategory($event)" />
+                Bottomwear
+            </p>
+            <p class="flex gap-1.5">
+                <input type="checkbox" name="Winterwear" value="Winterwear" (change)="setSubCategory($event)" />
+                Winterwear
+            </p>
+        </div>
+    </div>
+
+    <div class="w-full">
+        <div class="flex justify-between items-center mb-6 ">
+            <app-c-titel text1="ALL" text2="COLLECTIONS"></app-c-titel>
+            <select [(ngModel)]="sortType" class="border-2 border-gray-300 p-1">
+                <option value="relavent">Sort by: Relavent</option>
+                <option value="low-high">Sort by: Low to High</option>
+                <option value="high-low">Sort by: High to Low</option>
+            </select>
+        </div>
+
+        <div class="grid gap-x-3 gap-y-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 ">
+            @for (product of productsFiler(); track product.id) {
+            <app-c-product-item [productItem]="product"></app-c-product-item>
+
+            }
+        </div>
+    </div>
+</div>

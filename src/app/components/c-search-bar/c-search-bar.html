@@ -1,0 +1,10 @@
+@if (showSearch) {
+<div class="mx-5 md:mx-20 py-5 md:py-10 border-b-2 border-gray-300 bg-gray-100 flex items-center justify-center gap-2">
+    <div class="flex items-center min-w-[450px] border border-gray-500 rounded-full py-2 px-5">
+        <input placeholder="Search" class="outline-none w-full" type="text" 
+            (input)="onChangeSearch($event)">
+        <img src="./search_icon.png" class="size-3 md:size-5" alt="">
+    </div>
+    <img src="./cross_icon.png" class="size-3 md:size-5 cursor-pointer" (click)="onChangeShowSearch()" alt="">
+</div>
+}

@@ -1,0 +1,53 @@
+<div class="relative flex justify-between items-center mx-5 md:mx-20 h-10 md:h-20 border-b border-gray-100">
+    <a routerLink="" class="w-24 md:w-36">
+        <img src='./logo.png' alt="logo">
+    </a>
+    <div class="hidden md:flex gap-3">
+
+        <a *ngFor="let item of listNavbar" [routerLink]="item==='Home'?'':item" class="active" routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact:true}">{{item}}</a>
+    </div>
+    <div class="flex items-center gap-2">
+        <a routerLink="/collection" (click)="onChangShowSearch()">
+            <!-- <CiSearch onClick={()=> {
+            setShowSearch(true);
+            }}
+            class="size-5 md:size-8"
+            /> -->
+            <img src='./search_icon.png' alt="search" class="size-5 md:size-8">
+        </a>
+        <a to="">
+            <!-- <CgProfile class="size-5 md:size-8" /> -->
+            <img src='./profile_icon.png' alt="search" class="size-5 md:size-8">
+        </a>
+        <a routerLink="/cart" class="relative">
+            <img src='./cart_icon.png' alt="search" class="size-5 md:size-8">
+            <div class="absolute bottom-0  right-0 flex justify-center items-center text-[6px] md:text-[10px] size-2.5 md:size-4 rounded-full text-white bg-red-600/70"
+                [ngClass]="{'hidden': Totalcart==0}">
+                <p>{{Totalcart}}</p>
+            </div>
+        </a>
+        <div class="md:hidden size-8 ">
+            <button (click)='setIsOpen()' class="cursor-pointer">
+                <img src='./menu_icon.png' alt="search" class="size-5 md:size-8">
+            </button>
+
+            <div *ngIf="isOpen">
+                <div
+                    class='absolute bg-gray-500/50 top-0 right-0 z-30 min-h-screen w-screen transition-all duration-1000 '>
+                </div>
+
+                <div class="flex flex-col gap-4 py-5 absolute top-0 right-0 z-40 min-h-screen bg-white w-[300px]">
+                    <button (click)="setIsOpen()" class="flex items-center w-[50px] gap-1 cursor-pointer">
+                        <img src='./cross_icon.png' alt="search" class="size-5 md:size-8">
+                        Back
+                    </button>
+                    <a *ngFor="let item of listNavbar" [routerLink]="item==='Home'?'':item" class="mactive"
+                        routerLinkActive="mactive" [routerLinkActiveOptions]="{exact:true}"
+                        (click)="setIsOpen()">{{item}}</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
